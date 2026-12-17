@@ -72,11 +72,16 @@ async function loadTables(){
 }
 async function refresh(){
   setStatus("Cihaz okunuyor…");
+  let serverDown = false;
   try{
     const r = await fetch("/api/state"); deviceState = await r.json();
-  }catch(e){ deviceState = {connected:false, error:String(e)}; }
+  }catch(e){ serverDown = true; deviceState = {connected:false, error:String(e)}; }
   const pill = $("#conn");
-  if(deviceState.connected){
+  if(serverDown){
+    pill.className = "pill err";
+    pill.textContent = "Uygulama çalışmıyor";
+    setStatus("Yerel sunucuya ulaşılamıyor — MiniPad Studio uygulaması kapalı. Masaüstündeki 'MiniPad Studio' kısayolunu başlatıp bu sayfayı yenile (Ctrl+F5).");
+  }else if(deviceState.connected){
     pill.className = "pill ok";
     pill.textContent = `Bağlı · PID ${deviceState.pid} · ${deviceState.keynum} tuş · ${deviceState.encoders} döner`;
     setStatus("Cihaz okundu. Değişiklikler sağ panelden işaretlenir, \"Cihaza yaz\" ile uygulanır.");
