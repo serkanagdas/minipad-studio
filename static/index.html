@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MiniPad Studio — 12 Tuşlu Makro Klavye</title>
+<link rel="stylesheet" href="/static/style.css?v=4">
+</head>
+<body>
+<header>
+  <div class="title">
+    <h1>MiniPad Studio</h1>
+    <span class="sub">12 tuş + 2 döner düğme · 3 katman · VID 1189</span>
+  </div>
+  <div class="head-actions">
+    <span id="conn" class="pill warn">Bağlanılıyor…</span>
+    <button id="btn-refresh" class="btn ghost">⟳ Cihazdan oku</button>
+    <button id="btn-backup" class="btn ghost">⬇ Yedek al (JSON)</button>
+    <label class="btn ghost file-btn">⬆ Yedek yükle<input id="file-restore" type="file" accept="application/json" hidden></label>
+  </div>
+</header>
+
+<main>
+  <section class="board-card">
+    <div class="row between">
+      <div class="segmented" id="layer-tabs">
+        <button data-layer="1" class="on">Katman 1</button>
+        <button data-layer="2">Katman 2</button>
+        <button data-layer="3">Katman 3</button>
+      </div>
+      <span class="hint">Tuşa tıkla → sağ panelden ata. <b>•</b> işareti kaydedilmemiş değişiklik demektir.</span>
+    </div>
+
+    <div id="key-grid" class="key-grid"></div>
+
+    <h3 class="enc-title">Döner düğmeler</h3>
+    <div id="enc-grid" class="enc-grid"></div>
+  </section>
+
+  <aside class="editor-card">
+    <h2 id="editor-title">Bir tuş seç</h2>
+    <p id="editor-sub" class="hint">Soldaki ızgaradan bir tuş seç.</p>
+
+    <div class="segmented" id="type-tabs">
+      <button data-type="1" class="on">Klavye</button>
+      <button data-type="2">Medya</button>
+      <button data-type="3">Mouse</button>
+      <button data-type="0">Boş</button>
+    </div>
+
+    <!-- KLAVYE -->
+    <div id="pane-keyboard">
+      <div class="pairs-head row between">
+        <span>Tuş kombinasyonu</span>
+        <div>
+          <button id="pair-add" class="btn small">+ Ek tuş</button>
+          <button id="pair-del" class="btn small danger">Sil</button>
+        </div>
+      </div>
+      <div id="pair-chips" class="chips"></div>
+      <fieldset>
+        <legend>Değiştirici tuşlar (seçili çift için)</legend>
+        <div id="mod-box" class="mod-box"></div>
+      </fieldset>
+      <div id="kb-picker" class="picker"></div>
+    </div>
+
+    <!-- MEDYA -->
+    <div id="pane-media" hidden>
+      <div id="media-picker" class="picker"></div>
+    </div>
+
+    <!-- MOUSE -->
+    <div id="pane-mouse" hidden>
+      <div class="mouse-opts" id="mouse-opts">
+        <button data-mouse="1">Sol tık</button>
+        <button data-mouse="2">Orta tık</button>
+        <button data-mouse="4">Sağ tık</button>
+        <button data-mouse="0" data-dir="1">Tekerlek ↑</button>
+        <button data-mouse="0" data-dir="-1">Tekerlek ↓</button>
+      </div>
+      <fieldset>
+        <legend>Tekerlek değiştiricileri</legend>
+        <div class="mod-box" id="wheel-mod-box"></div>
+      </fieldset>
+    </div>
+
+    <div class="row gap">
+      <label class="grow">Gecikme (ms)
+        <input id="delay-input" type="number" min="0" max="65535" step="10" value="0">
+      </label>
+      <span class="hint">tuş basmadan önce bekleme</span>
+    </div>
+
+    <div class="editor-actions">
+      <button id="btn-stage" class="btn primary">Değişikliği işaretle</button>
+      <button id="btn-clear-slot" class="btn danger">Bu tuşu boşalt</button>
+    </div>
+    <p class="hint" id="editor-current"></p>
+  </aside>
+</main>
+
+<section class="apply-bar">
+  <span id="pending-info">Değişiklik yok</span>
+  <button id="btn-apply" class="btn primary big" disabled>Cihaza yaz ↓</button>
+</section>
+
+<section class="led-card">
+  <h3>LED</h3>
+  <p class="hint">LED ayarları cihaza yazılır; cihazdan geri okunamaz (orijinal yazılımda da öyle). Son yazılan ayar kalır.</p>
+  <div class="row gap wrap">
+    <div>
+      <div class="lbl">Mod</div>
+      <div class="segmented" id="led-mode"></div>
+    </div>
+    <div>
+      <div class="lbl">Renk</div>
+      <div class="swatches" id="led-color-a"></div>
+    </div>
+    <label class="chk"><input type="checkbox" id="led-all" checked> Tüm katmanlar</label>
+    <button id="btn-led" class="btn primary">LED'i uygula</button>
+  </div>
+</section>
+
+<footer>
+  <span id="status-line"></span>
+</footer>
+<script src="/static/app.js?v=4"></script>
+</body>
+</html>
